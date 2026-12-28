@@ -158,12 +158,31 @@ function safeQuery(text, prefix) {
   return text.replace(new RegExp(`^${prefix}\\s*`, "i"), "").replace(/[?.!]+$/, "").trim();
 }
 
+function matchAppCommand(command) {
+  const match = command.match(
+    /(?:^|[,;.!?]\s*)(?:(?:hey|hi|hello)\s+)?(?:(?:ai\s+)?phone[, ]+)?(?:please\s+)?(?:open|launch|start|fur|bilow)\s+(youtube|you\s+tube|tik\s+tok|tiktok)(?:\s+(?:please|app|website|site))?(?=$|[,;.!?])/i,
+  );
+  if (!match) return null;
+
+  const app = match[1].replace(/\s+/g, "").toLowerCase();
+  return app === "youtube"
+    ? { label: "Open YouTube", url: "https://www.youtube.com/" }
+    : { label: "Open TikTok", url: "https://www.tiktok.com/" };
+}
+
 function handleCommand(input) {
   const text = input.trim();
   if (!text) return;
   addMessage(text, "user");
   const command = normalize(text);
   const copy = langStrings();
+
+  const app = matchAppCommand(command);
+  if (app) {
+    window.open(app.url, "_blank", "noopener,noreferrer");
+    respond(copy.launch, { link: app.url, linkLabel: app.label });
+    return;
+  }
 
   if (/^(hello|hey|hi|salaam|salaan|asc)(\b|$)/i.test(command)) {
     respond(copy.hello);
@@ -184,21 +203,6 @@ function handleCommand(input) {
     $("#confirm-call").textContent = `Call ${rawTarget}`;
     $("#confirm-overlay").hidden = false;
     respond(copy.callPrompt, { speak: false });
-    return;
-  }
-
-  if (/\b(open|launch|start|fur|fur|bilow)\b.*\b(tiktok|tik tok)\b/i.test(command)) {
-    const url = /android/i.test(navigator.userAgent)
-      ? "intent://www.tiktok.com/#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com;end"
-      : "https://www.tiktok.com/";
-    respond(copy.launch, { link: url, linkLabel: "Open TikTok" });
-    return;
-  }
-  if (/\b(open|launch|start|fur|bilow)\b.*\b(youtube|you tube)\b/i.test(command)) {
-    const url = /android/i.test(navigator.userAgent)
-      ? "intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fwww.youtube.com;end"
-      : "https://www.youtube.com/";
-    respond(copy.launch, { link: url, linkLabel: "Open YouTube" });
     return;
   }
 
