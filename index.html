@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090a0c" />
+    <meta
+      name="description"
+      content="AI Phone is a voice-first smartphone assistant prototype."
+    />
+    <title>AI Phone — Your personal assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="AI Phone home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.8 14.6 9l6.6 3-6.6 2.8-2.6 6.4-2.8-6.4L2.8 12l6.4-3z" /></svg>
+          </span>
+          <span>ai<span class="brand-light">phone</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="privacy-pill"><span class="privacy-dot"></span> Private session</span>
+          <button class="icon-button" id="help-button" aria-label="About this prototype" title="About this prototype">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4.1 1.9c-1.1.9-1.7 1.2-1.7 2.6M12 17h.01" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="assistant-panel" aria-labelledby="greeting">
+          <div class="greeting-row">
+            <div>
+              <p class="eyebrow"><span class="live-indicator"></span> YOUR PERSONAL ASSISTANT</p>
+              <h1 id="greeting">Good evening<span class="accent">.</span></h1>
+              <p class="subtitle">A little help goes a long way.</p>
+            </div>
+            <label class="language-picker">
+              <span class="sr-only">Speech language</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18" /></svg>
+              <select id="language-select" aria-label="Speech language">
+                <option value="en-US">English</option>
+                <option value="so-SO">Soomaali</option>
+              </select>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </label>
+          </div>
+
+          <div class="orb-stage" id="orb-stage">
+            <div class="orb-glow"></div>
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+            <div class="assistant-orb" aria-hidden="true">
+              <div class="orb-core"></div>
+              <div class="orb-shine"></div>
+              <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="orb-caption"><span class="orb-caption-dot"></span><span id="assistant-state">Ready when you are</span></div>
+          </div>
+
+          <div class="mic-area">
+            <button class="mic-button" id="mic-button" aria-label="Start listening">
+              <span class="mic-halo"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" /></svg>
+            </button>
+            <span class="mic-hint" id="mic-hint">Tap to talk <span>·</span> say “Hello”</span>
+          </div>
+
+          <div class="quick-actions" aria-label="Quick actions">
+            <button class="quick-action" data-command="Open TikTok">
+              <span class="quick-icon tiktok-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.1 4.1 0 1 1-3-3.9M14 3c.7 3 2.4 4.7 5.5 5" /></svg></span>
+              <span>TikTok</span>
+            </button>
+            <button class="quick-action" data-command="Open YouTube">
+              <span class="quick-icon youtube-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4" /><path d="m10 9 5 3-5 3z" /></svg></span>
+              <span>YouTube</span>
+            </button>
+            <button class="quick-action" id="camera-button">
+              <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg></span>
+              <span>Camera</span>
+            </button>
+            <button class="quick-action" id="screen-button">
+              <span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4m-4-9 3-3 2 2 3-4" /></svg></span>
+              <span>Share screen</span>
+            </button>
+          </div>
+
+          <div class="capability-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.8 18h16.4L12 3Z" /><path d="M12 9v4m0 2.5v.01" /></svg>
+            <span>Voice needs your permission. AI vision and screen analysis need a connected AI service.</span>
+          </div>
+        </section>
+
+        <aside class="conversation-panel" aria-label="Assistant conversation">
+          <div class="conversation-header">
+            <div>
+              <h2>Conversation</h2>
+              <p>Your assistant is ready to help</p>
+            </div>
+            <button id="clear-button" class="text-button" type="button">Clear</button>
+          </div>
+          <div class="conversation-feed" id="conversation-feed" aria-live="polite" aria-relevant="additions">
+            <div class="message assistant-message">
+              <div class="message-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.6 6.3 6.6 2.9-6.6 2.8-2.6 6.4-2.8-6.4L2.8 12l6.4-2.9z" /></svg></div>
+              <div class="message-content">
+                <span class="message-sender">AI Phone <span class="message-time">now</span></span>
+                <p>Hello! I’m here whenever you need me. Try “Hello,” ask me to open an app, or search for a video.</p>
+              </div>
+            </div>
+          </div>
+          <form class="composer" id="composer-form">
+            <label for="message-input" class="sr-only">Type a message</label>
+            <input id="message-input" type="text" placeholder="Ask me anything…" autocomplete="off" />
+            <button class="send-button" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z" /><path d="M10.1 13.9 15 9" /></svg>
+            </button>
+          </form>
+          <div class="suggestions">
+            <span class="suggestions-label">TRY SAYING</span>
+            <button class="suggestion-chip" data-command="Search for relaxing music videos">Find a video</button>
+            <button class="suggestion-chip" data-command="Hello">Say hello</button>
+          </div>
+          <div class="session-footer">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V7a7 7 0 0 1 14 0v3m-15 0h16v11H4z" /></svg> Nothing is recorded or saved</span>
+            <span id="support-status">Checking browser support…</span>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer"><span>AI PHONE <span class="footer-separator">/</span> WEB PROTOTYPE</span><span>Designed for a more helpful everyday.</span></footer>
+    </div>
+
+    <div class="media-overlay" id="media-overlay" hidden>
+      <section class="media-dialog" role="dialog" aria-modal="true" aria-labelledby="media-title">
+        <div class="media-dialog-head">
+          <div><span class="eyebrow" id="media-eyebrow">LIVE PREVIEW</span><h2 id="media-title">Camera</h2></div>
+          <button class="icon-button close-media" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="media-frame">
+          <video id="media-video" autoplay playsinline muted></video>
+          <div class="media-placeholder" id="media-placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg><span>Waiting for permission…</span></div>
+          <span class="media-live" id="media-live" hidden><i></i> LIVE PREVIEW</span>
+        </div>
+        <p class="media-disclaimer" id="media-disclaimer">Your camera preview stays in this browser. No objects, people, or text are recognized until a vision AI service is connected.</p>
+        <button class="secondary-button close-media" type="button">Close preview</button>
+      </section>
+    </div>
+
+    <div class="confirm-overlay" id="confirm-overlay" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <span class="confirm-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2.5 1.8a14 14 0 0 0 4.7 4.7L16 12l5 2v3a3 3 0 0 1-3.2 3A17.8 17.8 0 0 1 4 6.2 3 3 0 0 1 7 3Z" /></svg></span>
+        <h2 id="confirm-title">Place this call?</h2>
+        <p id="confirm-description">AI Phone will open your phone app after you confirm.</p>
+        <div class="confirm-actions">
+          <button id="cancel-call" class="secondary-button" type="button">Cancel</button>
+          <a id="confirm-call" class="primary-button" href="#">Call</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
